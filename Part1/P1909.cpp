@@ -9,57 +9,40 @@
 #include <numeric>
 #include <stack>
 using namespace std;
-
-// 通过栈化简操作，当上次操作是LR，下次操作是U时，两次操作可以抵消。
-void P11375()
+struct node
 {
-    long long n, s;
-    cin >> n >> s;
-    string ss;
-    cin >> ss;
-    vector<char> stk;
-    for (char c : ss)
+    int num;
+    int price;
+};
+
+void P1421()
+{
+    int n;
+    cin >> n;
+    vector<node> items(3);
+    int res = INT_MAX;
+    for (int i = 0; i < 3; i++)
     {
-        if (c == 'U')
+        int num, price;
+        cin >> num >> price;
+        int temp1 = n / num;
+        int temp2 = n % num;
+        if (temp2 == 0)
         {
-            if (!stk.empty() && (stk.back() == 'L' || stk.back() == 'R'))
-            {
-                stk.pop_back();
-            }
-            else
-            {
-                stk.push_back('U');
-            }
+            res = min(res, temp1 * price);
         }
         else
         {
-            stk.push_back(c);
+            res = min(res, (temp1 + 1) * price);
         }
     }
-    // 用化简后的栈模拟，此时不会发生溢出
-    for (char c : stk)
-    {
-        if (c == 'U')
-        {
-            if (s > 1)
-                s /= 2; // 根节点 1 的父节点还是 1，题目说“否则不移动”
-        }
-        else if (c == 'L')
-        {
-            s *= 2;
-        }
-        else if (c == 'R')
-        {
-            s = s * 2 + 1;
-        }
-    }
-    cout << s << endl;
+    cout << res << endl;
 }
 
 #ifndef LUOGU_MAIN
 int main()
 {
-    P11375();
+    P1421();
     return 0;
 }
 #endif

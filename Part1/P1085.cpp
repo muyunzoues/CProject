@@ -10,56 +10,31 @@
 #include <stack>
 using namespace std;
 
-// 通过栈化简操作，当上次操作是LR，下次操作是U时，两次操作可以抵消。
-void P11375()
+void P1085()
 {
-    long long n, s;
-    cin >> n >> s;
-    string ss;
-    cin >> ss;
-    vector<char> stk;
-    for (char c : ss)
+    int res = 0;
+    int count = 0;
+    for (int i = 1; i <= 7; i++)
     {
-        if (c == 'U')
+        int a, b;
+        cin >> a >> b;
+        if (a + b > 8)
         {
-            if (!stk.empty() && (stk.back() == 'L' || stk.back() == 'R'))
+            int left = a + b - 8;
+            if (left > count)
             {
-                stk.pop_back();
-            }
-            else
-            {
-                stk.push_back('U');
+                res = i;
+                count = left;
             }
         }
-        else
-        {
-            stk.push_back(c);
-        }
     }
-    // 用化简后的栈模拟，此时不会发生溢出
-    for (char c : stk)
-    {
-        if (c == 'U')
-        {
-            if (s > 1)
-                s /= 2; // 根节点 1 的父节点还是 1，题目说“否则不移动”
-        }
-        else if (c == 'L')
-        {
-            s *= 2;
-        }
-        else if (c == 'R')
-        {
-            s = s * 2 + 1;
-        }
-    }
-    cout << s << endl;
+    cout << res << endl;
 }
 
 #ifndef LUOGU_MAIN
 int main()
 {
-    P11375();
+    P1085();
     return 0;
 }
 #endif
