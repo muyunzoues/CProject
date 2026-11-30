@@ -9,58 +9,64 @@
 #include <numeric>
 #include <stack>
 using namespace std;
-
-vector<int> getNums(int num)
+struct node
 {
-    vector<int> res;
-    while (num > 0)
-    {
-        int temp = num % 10;
-        res.push_back(temp);
-        num /= 10;
-    }
-    return res;
+    int left;
+    int right;
+};
+
+bool cmp(node &n1, node &n2)
+{
+    return n1.left < n2.left;
 }
 
-void P1307()
+void P1047()
 {
-    int num;
-    cin >> num;
-    vector<int> nums;
-    if (num < 0)
+    int l, m;
+    cin >> l >> m;
+    vector<node> nodes(m);
+    for (int i = 0; i < m; i++)
     {
-        nums = getNums(-num);
+        cin >> nodes[i].left >> nodes[i].right;
     }
-    else
+    sort(nodes.begin(), nodes.end(), cmp);
+    vector<node> tar;
+    int curL = nodes[0].left;
+    int curR = nodes[0].right;
+    for (int i = 1; i < m; i++)
     {
-        nums = getNums(num);
+        int l = nodes[i].left;
+        int r = nodes[i].right;
+        if (l <= curR)
+        {
+            curR = max(curR, r);
+        }
+        else
+        {
+            node temp;
+            temp.left = curL;
+            temp.right = curR;
+            tar.push_back(temp);
+            curL = l;
+            curR = r;
+        }
     }
-    int res = 0;
-    int n = nums.size();
-    int i = 0;
-    while (i < n && nums[i] == 0)
+    node temp;
+    temp.left = curL;
+    temp.right = curR;
+    tar.push_back(temp);
+    int count = 0;
+    for (int i = 0; i < tar.size(); i++)
     {
-        i++;
+        count += tar[i].right - tar[i].left + 1;
     }
-    while (i < n)
-    {
-        res = res * 10 + nums[i];
-        i++;
-    }
-    if (num < 0)
-    {
-        cout << -res << endl;
-    }
-    else
-    {
-        cout << res << endl;
-    }
+    cout << l + 1 - count << endl;
 }
 
 #ifndef LUOGU_MAIN
 int main()
 {
-    P1307();
+    P1047();
     return 0;
 }
 #endif

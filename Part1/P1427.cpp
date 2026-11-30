@@ -10,57 +10,29 @@
 #include <stack>
 using namespace std;
 
-vector<int> getNums(int num)
-{
-    vector<int> res;
-    while (num > 0)
-    {
-        int temp = num % 10;
-        res.push_back(temp);
-        num /= 10;
-    }
-    return res;
-}
 
-void P1307()
+void P1427()
 {
-    int num;
-    cin >> num;
-    vector<int> nums;
-    if (num < 0)
-    {
-        nums = getNums(-num);
+    stack<int> nums;
+    while(true){
+        int n;
+        cin>>n;
+        if(n==0){
+            break;
+        }
+        nums.push(n);
     }
-    else
-    {
-        nums = getNums(num);
-    }
-    int res = 0;
-    int n = nums.size();
-    int i = 0;
-    while (i < n && nums[i] == 0)
-    {
-        i++;
-    }
-    while (i < n)
-    {
-        res = res * 10 + nums[i];
-        i++;
-    }
-    if (num < 0)
-    {
-        cout << -res << endl;
-    }
-    else
-    {
-        cout << res << endl;
+    while(!nums.empty()){
+        int n=nums.top();
+        cout<<n<<" ";
+        nums.pop();
     }
 }
 
 #ifndef LUOGU_MAIN
 int main()
 {
-    P1307();
+    P1427();
     return 0;
 }
 #endif

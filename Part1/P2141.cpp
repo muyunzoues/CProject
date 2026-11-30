@@ -10,57 +10,51 @@
 #include <stack>
 using namespace std;
 
-vector<int> getNums(int num)
+void P2141()
 {
-    vector<int> res;
-    while (num > 0)
+    int n;
+    cin >> n;
+    vector<int> nums(n);
+    for (int i = 0; i < n; i++)
     {
-        int temp = num % 10;
-        res.push_back(temp);
-        num /= 10;
+        cin >> nums[i];
     }
-    return res;
-}
-
-void P1307()
-{
-    int num;
-    cin >> num;
-    vector<int> nums;
-    if (num < 0)
+    sort(nums.begin(), nums.end());
+    int tar = n - 1;
+    int count = 0;
+    while (tar > 1)
     {
-        nums = getNums(-num);
+        int l = 0, r = tar - 1;
+        bool flag = false;
+        while (l < r)
+        {
+            if (nums[l] + nums[r] == nums[tar])
+            {
+                flag = true;
+                break;
+            }
+            else if (nums[l] + nums[r] > nums[tar])
+            {
+                r--;
+            }
+            else
+            {
+                l++;
+            }
+        }
+        if (flag)
+        {
+            count++;
+        }
+        tar--;
     }
-    else
-    {
-        nums = getNums(num);
-    }
-    int res = 0;
-    int n = nums.size();
-    int i = 0;
-    while (i < n && nums[i] == 0)
-    {
-        i++;
-    }
-    while (i < n)
-    {
-        res = res * 10 + nums[i];
-        i++;
-    }
-    if (num < 0)
-    {
-        cout << -res << endl;
-    }
-    else
-    {
-        cout << res << endl;
-    }
+    cout << count << endl;
 }
 
 #ifndef LUOGU_MAIN
 int main()
 {
-    P1307();
+    P2141();
     return 0;
 }
 #endif
