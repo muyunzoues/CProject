@@ -10,57 +10,55 @@
 #include <stack>
 using namespace std;
 
-vector<int> getNums(int num)
+void P1308()
 {
-    vector<int> res;
-    while (num > 0)
-    {
-        int temp = num % 10;
-        res.push_back(temp);
-        num /= 10;
-    }
-    return res;
-}
+    string word, text;
+    getline(cin, word);
+    getline(cin, text);
 
-void P1307()
-{
-    int num;
-    cin >> num;
-    vector<int> nums;
-    if (num < 0)
+    // 都转小写
+    transform(word.begin(), word.end(), word.begin(), ::tolower);
+    transform(text.begin(), text.end(), text.begin(), ::tolower);
+
+    int count = 0, firstPos = -1;
+    int n = text.size(), m = word.size();
+
+    for (int i = 0; i + m <= n; i++)
     {
-        nums = getNums(-num);
+        // 检查从 i 开始是否匹配
+        bool match = true;
+        for (int j = 0; j < m; j++)
+        {
+            if (text[i + j] != word[j])
+            {
+                match = false;
+                break;
+            }
+        }
+        if (!match)
+            continue;
+
+        // 检查单词边界：前面是开头或空格，后面是结尾或空格
+        bool leftOk = (i == 0 || text[i - 1] == ' ');
+        bool rightOk = (i + m == n || text[i + m] == ' ');
+        if (leftOk && rightOk)
+        {
+            count++;
+            if (firstPos == -1)
+                firstPos = i;
+        }
     }
+
+    if (count == 0)
+        cout << -1 << endl;
     else
-    {
-        nums = getNums(num);
-    }
-    int res = 0;
-    int n = nums.size();
-    int i = 0;
-    while (i < n && nums[i] == 0)
-    {
-        i++;
-    }
-    while (i < n)
-    {
-        res = res * 10 + nums[i];
-        i++;
-    }
-    if (num < 0)
-    {
-        cout << -res << endl;
-    }
-    else
-    {
-        cout << res << endl;
-    }
+        cout << count << " " << firstPos << endl;
 }
 
 #ifndef LUOGU_MAIN
 int main()
 {
-    P1307();
+    P1308();
     return 0;
 }
 #endif

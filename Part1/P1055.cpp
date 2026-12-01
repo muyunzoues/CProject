@@ -10,57 +10,49 @@
 #include <stack>
 using namespace std;
 
-vector<int> getNums(int num)
+void P1055()
 {
-    vector<int> res;
-    while (num > 0)
+    string s;
+    cin >> s;
+    vector<char> nums;
+    for (char t : s)
     {
-        int temp = num % 10;
-        res.push_back(temp);
-        num /= 10;
+        if (t == '-')
+        {
+            continue;
+        }
+        nums.push_back(t);
     }
-    return res;
-}
-
-void P1307()
-{
-    int num;
-    cin >> num;
-    vector<int> nums;
-    if (num < 0)
-    {
-        nums = getNums(-num);
-    }
-    else
-    {
-        nums = getNums(num);
-    }
+    char back = nums[nums.size() - 1];
     int res = 0;
-    int n = nums.size();
-    int i = 0;
-    while (i < n && nums[i] == 0)
+    for (int i = 0; i < nums.size() - 1; i++)
     {
-        i++;
+        int mul = i + 1;
+        res += (nums[i] - '0') * mul;
     }
-    while (i < n)
+    if (res % 11 == (back - '0') || (res % 11 == 10 && back == 'X'))
     {
-        res = res * 10 + nums[i];
-        i++;
-    }
-    if (num < 0)
-    {
-        cout << -res << endl;
+        cout << "Right" << endl;
     }
     else
     {
-        cout << res << endl;
+        s = s.substr(0, s.length() - 1);
+        if (res % 11 == 10)
+        {
+            s += 'X';
+        }
+        else
+        {
+            s += ('0' + res % 11);
+        }
+        cout << s << endl;
     }
 }
 
 #ifndef LUOGU_MAIN
 int main()
 {
-    P1307();
+    P1055();
     return 0;
 }
 #endif

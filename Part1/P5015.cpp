@@ -10,57 +10,26 @@
 #include <stack>
 using namespace std;
 
-vector<int> getNums(int num)
+void P5015()
 {
-    vector<int> res;
-    while (num > 0)
-    {
-        int temp = num % 10;
-        res.push_back(temp);
-        num /= 10;
-    }
-    return res;
-}
-
-void P1307()
-{
-    int num;
-    cin >> num;
-    vector<int> nums;
-    if (num < 0)
-    {
-        nums = getNums(-num);
-    }
-    else
-    {
-        nums = getNums(num);
-    }
+    string s;
+    getline(cin, s);
     int res = 0;
-    int n = nums.size();
-    int i = 0;
-    while (i < n && nums[i] == 0)
+    for (char t : s)
     {
-        i++;
+        if (t == ' ')
+        {
+            continue;
+        }
+        res++;
     }
-    while (i < n)
-    {
-        res = res * 10 + nums[i];
-        i++;
-    }
-    if (num < 0)
-    {
-        cout << -res << endl;
-    }
-    else
-    {
-        cout << res << endl;
-    }
+    cout << res << endl;
 }
 
 #ifndef LUOGU_MAIN
 int main()
 {
-    P1307();
+    P5015();
     return 0;
 }
 #endif

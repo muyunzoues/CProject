@@ -10,57 +10,31 @@
 #include <stack>
 using namespace std;
 
-vector<int> getNums(int num)
+// 字符串A,B的比较规则为如果第一位的 ASCII 码不同则 ASCII 码大的那个字符串，否则比较第 x+1 位。如果某一位的 ASCII 码为空而另一位非空则这一位为空的字符串小。
+bool cmp(string a, string b)
 {
-    vector<int> res;
-    while (num > 0)
-    {
-        int temp = num % 10;
-        res.push_back(temp);
-        num /= 10;
-    }
-    return res;
+    return a + b > b + a;
 }
-
-void P1307()
+void P1012()
 {
-    int num;
-    cin >> num;
-    vector<int> nums;
-    if (num < 0)
+    int n;
+    cin >> n;
+    vector<string> ss(n);
+    for (int i = 0; i < n; i++)
     {
-        nums = getNums(-num);
+        cin >> ss[i];
     }
-    else
+    sort(ss.begin(), ss.end(), cmp);
+    for (int i = 0; i < n; i++)
     {
-        nums = getNums(num);
-    }
-    int res = 0;
-    int n = nums.size();
-    int i = 0;
-    while (i < n && nums[i] == 0)
-    {
-        i++;
-    }
-    while (i < n)
-    {
-        res = res * 10 + nums[i];
-        i++;
-    }
-    if (num < 0)
-    {
-        cout << -res << endl;
-    }
-    else
-    {
-        cout << res << endl;
+        cout << ss[i];
     }
 }
 
 #ifndef LUOGU_MAIN
 int main()
 {
-    P1307();
+    P1012();
     return 0;
 }
 #endif

@@ -9,58 +9,50 @@
 #include <numeric>
 #include <stack>
 using namespace std;
-
-vector<int> getNums(int num)
+int n, m, k;
+struct node
 {
-    vector<int> res;
-    while (num > 0)
-    {
-        int temp = num % 10;
-        res.push_back(temp);
-        num /= 10;
-    }
-    return res;
-}
-
-void P1307()
+    vector<int> days;
+    vector<int> flags;
+};
+void P5594()
 {
-    int num;
-    cin >> num;
-    vector<int> nums;
-    if (num < 0)
+    cin >> n >> m >> k;
+    vector<vector<int>> nums;
+    for (int i = 0; i < n; i++)
     {
-        nums = getNums(-num);
+        vector<int> tmp;
+        for (int i = 0; i < m; i++)
+        {
+            int num;
+            cin >> num;
+            tmp.push_back(num);
+        }
+        nums.push_back(tmp);
     }
-    else
+    vector<int> res(k + 1);
+    for (int j = 0; j < m; j++)
     {
-        nums = getNums(num);
+        set<int> s;
+        for (int i = 0; i < n; i++)
+        {
+            s.insert(nums[i][j]);
+        }
+        for (int x : s)
+        {
+            res[x]++;
+        }
     }
-    int res = 0;
-    int n = nums.size();
-    int i = 0;
-    while (i < n && nums[i] == 0)
+    for (int i = 1; i <= k; i++)
     {
-        i++;
-    }
-    while (i < n)
-    {
-        res = res * 10 + nums[i];
-        i++;
-    }
-    if (num < 0)
-    {
-        cout << -res << endl;
-    }
-    else
-    {
-        cout << res << endl;
+        cout << res[i] << " ";
     }
 }
 
 #ifndef LUOGU_MAIN
 int main()
 {
-    P1307();
+    P5594();
     return 0;
 }
 #endif
