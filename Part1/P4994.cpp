@@ -10,32 +10,29 @@
 #include <stack>
 using namespace std;
 
-void P1028()
+void P4994()
 {
-    int n;
-    cin >> n;
-    vector<int> f(n + 1);
-    f[1] = 1;
-    f[2] = 2;
-    f[3] = 2;
-    for (int i = 3; i <= n; i++)
+    int m;
+    cin >> m;
+
+    int a = 0, b = 1; // F(0), F(1)
+    for (int i = 2;; i++)
     {
-        if (i % 2 == 1)
-        {
-            f[i] = f[i - 1];
+        int c = (a + b) % m; // F(i) % m
+        if (b == 0 && c == 1)
+        {                          // F(i-1) % m == 0 && F(i) % m == 1
+            cout << i - 1 << endl; // n = i-1
+            break;
         }
-        else
-        {
-            f[i] = f[i - 1] + f[i / 2];
-        }
+        a = b;
+        b = c;
     }
-    cout << f[n] << endl;
 }
 
 #ifndef LUOGU_MAIN
 int main()
 {
-    P1028();
+    P4994();
     return 0;
 }
 #endif
